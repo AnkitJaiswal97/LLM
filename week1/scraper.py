@@ -16,6 +16,7 @@ def fetch_website_contents(url):
     response = requests.get(url, headers=headers)
     soup = BeautifulSoup(response.content, "html.parser")
     title = soup.title.string if soup.title else "No title found"
+    
     if soup.body:
         for irrelevant in soup.body(["script", "style", "img", "input"]):
             irrelevant.decompose()
